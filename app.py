@@ -48,7 +48,8 @@ def process_document_with_ai(file_path, filename, user_query=None):
     if user_query:
         prompt = (
             "You are a helpful legal assistant. Based only on the following document, "
-            "answer the user's question clearly and concisely. If the information is not present, "
+            "answer the user's question clearly and concisely. Respond in plain text paragraphs, "
+            "and do not use bullet points or numbered lists. If the information is not present, "
             "state 'I cannot find that information in the provided document.'\n\n"
             f"--- Document ---\n{document_content}\n\n"
             f"--- User Question ---\n{user_query}\n\n"
@@ -58,7 +59,7 @@ def process_document_with_ai(file_path, filename, user_query=None):
         prompt = (
             "You are a helpful legal assistant. Summarize the key points and important clauses "
             "of the following legal document. Use clear, simple language and avoid jargon. "
-            "Present the summary as bullet points or numbered lists for readability. "
+            "Present the summary as plain text paragraphs, not as bullet points or numbered lists. "
             "Highlight potential areas of concern or common pitfalls if they are evident.\n\n"
             f"--- Document ---\n{document_content}\n\n"
             "--- Summary ---"
@@ -67,8 +68,9 @@ def process_document_with_ai(file_path, filename, user_query=None):
         response = model.generate_content(prompt)
         return response.text, None
     except Exception as e:
-        print(f"AI error: {e}")
-        return None, f"Sorry, there was an error processing your request: {e}"
+        error_msg = str(e)
+        print(f"AI error: {error_msg}")
+        return None, f"Sorry, there was an error processing your request: {error_msg}"
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
