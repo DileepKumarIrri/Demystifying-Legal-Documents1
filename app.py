@@ -111,19 +111,5 @@ def chat():
         error=error
     )
 
-@app.route('/chat_page', methods=['GET', 'POST'])
-def chat_page():
-    chat_response = None
-    error = None
-    if request.method == 'POST':
-        user_query = request.form.get('user_query')
-        document_path = session.get('current_document_path')
-        filename = session.get('document_original_name', 'your document')
-        if not document_path or not os.path.exists(document_path):
-            error = "No document uploaded or document not found. Please upload a document first."
-        else:
-            chat_response, error = process_document_with_ai(document_path, filename, user_query)
-    return render_template('chat.html', chat_response=chat_response, error=error)
-
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0',debug=True)
